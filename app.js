@@ -108,7 +108,7 @@
     }
     $("slots").innerHTML = li;
     $("boxTotal").textContent = money.format(sum());
-    $("boxNote").textContent = box.length === SIZE ? t("boxFullNote") : t("boxLeft", { n: SIZE - box.length });
+    $("boxNote").textContent = box.length === SIZE ? t("boxFullNote") : t(SIZE - box.length === 1 ? "boxLeft1" : "boxLeft", { n: SIZE - box.length });
     $("sendBox").disabled = !box.length; $("clearBox").disabled = !box.length;
     fillContents();
   }
