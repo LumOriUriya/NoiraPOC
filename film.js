@@ -10,7 +10,7 @@
   const N = F.frames;
   const portrait = matchMedia("(max-aspect-ratio: 1/1)");
   let kind = portrait.matches ? "m" : "d";
-  const PER = 8, COLS = 4, NA = Math.ceil(N / PER), FW = { d: 1920, m: 608 }, FH = 1080, WIN = 2;
+  const PER = 8, COLS = 4, NA = Math.ceil(N / PER), FW = { d: 1920, m: 1080 }, FHK = { d: 1080, m: 675 }, WIN = 2;
   const blobs = { d: { k1: [], k2: [] }, m: { k1: [], k2: [] } };
   const bmps = { d: { k1: [], k2: [] }, m: { k1: [], k2: [] } };
   const url = (k, c, a) => `film/${k}/${c}_a${String(a).padStart(2, "0")}.webp`;
@@ -75,8 +75,8 @@
       const im = p.querySelector("img"), n = i + 1;
       if (i > 0 && im.dataset.kind !== kind) {
         im.dataset.kind = kind;
-        im.srcset = kind === "m" ? `img/c${n}-m720.webp 720w, img/c${n}-m1215.webp 1215w` : `img/c${n}-1920.webp 1920w, img/c${n}-3840.webp 3840w`;
-        im.src = kind === "m" ? `img/c${n}-m1215.webp` : `img/c${n}-1920.webp`;
+        im.srcset = kind === "m" ? `img/c${n}-m1080.webp 1080w, img/c${n}-m1728.webp 1728w` : `img/c${n}-1920.webp 1920w, img/c${n}-3840.webp 3840w`;
+        im.src = kind === "m" ? `img/c${n}-m1728.webp` : `img/c${n}-1920.webp`;
       }
       p.dataset.ready = "0";
       (im.decode ? im.decode() : Promise.resolve()).then(() => (p.dataset.ready = "1"), () => (p.dataset.ready = "1"));
@@ -86,9 +86,15 @@
   // ---------- the picture box: 16:9 cover (desktop) or 9:16 cover (phone); stills, frames and callouts share it ----------
   let vw = 0, vh = 0, dpr = 1, box = { x: 0, y: 0, w: 1, h: 1 }, lastKey = "";
   function placeBox() {
-    const ar = kind === "m" ? 9 / 16 : 16 / 9;
-    const w = Math.max(vw, vh * ar), h = w / ar;
-    box = { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+    if (kind === "m") {
+      // phones: the whole subject in a wide band (1.6:1, full width) in the upper part; the page tone fills above and below
+      const w = vw, h = vw / 1.6;
+      box = { x: 0, y: Math.max(64, Math.round(vh * 0.4 - h / 2)), w, h };
+      stage.style.setProperty("--bb", box.y + h + "px");
+    } else {
+      const w = Math.max(vw, vh * 16 / 9), h = w / (16 / 9);
+      box = { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+    }
     stills.forEach((p) => {
       Object.assign(p.style, { left: box.x + "px", top: box.y + "px", width: box.w + "px", height: box.h + "px" });
       p.querySelector("img").sizes = Math.round(box.w) + "px";
@@ -130,11 +136,20 @@
   function draw(c, f) {
     if (head.c !== c || ((head.f - 1) / PER | 0) !== ((f - 1) / PER | 0)) { head = { c, f }; want(); } else head.f = f;
     const ff = nearest(c, f); if (!ff) return;
-    const key = kind + c + ff + "_" + vw + "x" + vh;
+    const key = kind + c + ff + "_" + vw + "x" + vh + (kind === "m" ? toneKey : "");
     if (key === lastKey) return;
     lastKey = key; drawn = c + ":" + ff;
-    const im = bmps[kind][c][(ff - 1) / PER | 0], j = (ff - 1) % PER, fw = FW[kind];
+    const im = bmps[kind][c][(ff - 1) / PER | 0], j = (ff - 1) % PER, fw = FW[kind], FH = FHK[kind];
+    if (kind === "m") { ctx.fillStyle = `rgb(${toneKey})`; ctx.fillRect(0, 0, cv.width, cv.height); }
     ctx.drawImage(im, (j % COLS) * fw, (j / COLS | 0) * FH, fw, FH, box.x * dpr, box.y * dpr, box.w * dpr, box.h * dpr);
+    if (kind === "m") {
+      // feather the band's top and bottom edges into the tone
+      const fh = box.h * 0.16 * dpr, y0 = box.y * dpr, y1 = (box.y + box.h) * dpr, tc = toneKey.split(" ").join(",");
+      let g = ctx.createLinearGradient(0, y0, 0, y0 + fh); g.addColorStop(0, `rgba(${tc},1)`); g.addColorStop(1, `rgba(${tc},0)`);
+      ctx.fillStyle = g; ctx.fillRect(0, y0 - 1, cv.width, fh + 1);
+      g = ctx.createLinearGradient(0, y1 - fh, 0, y1); g.addColorStop(0, `rgba(${tc},0)`); g.addColorStop(1, `rgba(${tc},1)`);
+      ctx.fillStyle = g; ctx.fillRect(0, y1 - fh, cv.width, fh + 1);
+    }
   }
 
   // ---------- timeline ----------

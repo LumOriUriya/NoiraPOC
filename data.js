@@ -17,15 +17,15 @@ window.PRODUCTS = [
     name: L("Praline Crack", "פרלין קראק", "Пралине Крэк", "برالين كراك"),
     taste: L("Hazelnut praline and feuilletine under a dark shell.", "פרלין אגוזי לוז ופייטין מתחת לקליפה מרירה.", "Пралине из фундука и фейлетин под тёмной оболочкой.", "برالين البندق والفويتين تحت قشرة داكنة."),
     ingredients: L("Cocoa beans, cane sugar, roasted hazelnuts, cocoa butter, whole milk powder, feuilletine (wheat flour, butter), sunflower lecithin, soy lecithin.", "פולי קקאו, סוכר קנים, אגוזי לוז קלויים, חמאת קקאו, אבקת חלב מלא, פייטין (קמח חיטה, חמאה), לציטין חמניות, לציטין סויה.", "Какао-бобы, тростниковый сахар, обжаренный фундук, какао-масло, сухое цельное молоко, фейлетин (пшеничная мука, сливочное масло), подсолнечный лецитин, соевый лецитин.", "حبوب الكاكاو، سكر القصب، بندق محمّص، زبدة الكاكاو، حليب كامل مجفف، فويتين (دقيق القمح، زبدة)، ليسيثين دوار الشمس، ليسيثين الصويا.") },
-  { slug: "origin-70", sort: 2, price: 42, cocoa: 70, image: "b4", available: true, allergens: ["soy"],
+  { slug: "origin-70", sort: 2, price: 42, cocoa: 70, image: "b2", available: true, allergens: ["soy"],
     name: L("Origin 70", "אוריג'ין 70", "Ориджин 70", "أوريجين 70"),
     taste: L("Single origin. Red fruit first, then a long cocoa finish.", "מקור אחד. פרי אדום בהתחלה, ואחריו סיום קקאו ארוך.", "Одно происхождение. Сначала красные ягоды, потом долгое какао.", "مصدر واحد. فاكهة حمراء أولًا، ثم نهاية كاكاو طويلة."),
     ingredients: L("Cocoa beans, cane sugar, cocoa butter, soy lecithin.", "פולי קקאו, סוכר קנים, חמאת קקאו, לציטין סויה.", "Какао-бобы, тростниковый сахар, какао-масло, соевый лецитин.", "حبوب الكاكاو، سكر القصب، زبدة الكاكاو، ليسيثين الصويا.") },
-  { slug: "espresso-80", sort: 3, price: 44, cocoa: 80, image: "b2", available: true, allergens: ["soy"],
+  { slug: "espresso-80", sort: 3, price: 44, cocoa: 80, image: "b3", available: true, allergens: ["soy"],
     name: L("Espresso 80", "אספרסו 80", "Эспрессо 80", "إسبريسو 80"),
     taste: L("Dark and dry, with a pinch of ground coffee.", "מריר ויבש, עם קורט קפה טחון.", "Тёмный и сухой, со щепоткой молотого кофе.", "داكن وجاف، مع رشّة من القهوة المطحونة."),
     ingredients: L("Cocoa beans, cane sugar, cocoa butter, ground coffee, soy lecithin.", "פולי קקאו, סוכר קנים, חמאת קקאו, קפה טחון, לציטין סויה.", "Какао-бобы, тростниковый сахар, какао-масло, молотый кофе, соевый лецитин.", "حبوب الكاكاو، سكر القصب، زبدة الكاكاو، قهوة مطحونة، ليسيثين الصويا.") },
-  { slug: "salted-caramel", sort: 4, price: 40, cocoa: 45, image: "b3", available: true, allergens: ["milk", "soy"],
+  { slug: "salted-caramel", sort: 4, price: 40, cocoa: 45, image: "b4", available: true, allergens: ["milk", "soy"],
     name: L("Salted Caramel", "קרמל מלוח", "Солёная карамель", "كراميل مملّح"),
     taste: L("Milk chocolate with burnt caramel and sea salt.", "שוקולד חלב עם קרמל שרוף ומלח ים.", "Молочный шоколад с жжёной карамелью и морской солью.", "شوكولاتة بالحليب مع كراميل محروق وملح البحر."),
     ingredients: L("Cane sugar, cocoa butter, whole milk powder, cocoa beans, caramel (sugar, cream), sea salt, soy lecithin.", "סוכר קנים, חמאת קקאו, אבקת חלב מלא, פולי קקאו, קרמל (סוכר, שמנת), מלח ים, לציטין סויה.", "Тростниковый сахар, какао-масло, сухое цельное молоко, какао-бобы, карамель (сахар, сливки), морская соль, соевый лецитин.", "سكر القصب، زبدة الكاكاو، حليب كامل مجفف، حبوب الكاكاو، كراميل (سكر، قشدة)، ملح البحر، ليسيثين الصويا.") },
@@ -39,7 +39,7 @@ window.PRODUCTS = [
     ingredients: L("Cane sugar, roasted hazelnuts, cocoa butter, whole milk powder, cocoa beans, soy lecithin.", "סוכר קנים, אגוזי לוז קלויים, חמאת קקאו, אבקת חלב מלא, פולי קקאו, לציטין סויה.", "Тростниковый сахар, обжаренный фундук, какао-масло, сухое цельное молоко, какао-бобы, соевый лецитин.", "سكر القصب، بندق محمّص، زبدة الكاكاو، حليب كامل مجفف، حبوب الكاكاو، ليسيثين الصويا.") },
 ];
 
-// Scroll film. Clips: 121 frames each (24 fps), packed 8 per atlas (4 x 2). film/d = 1920x1080 frames, film/m = 608x1080 (phone crop baked in).
+// Scroll film. Clips: 121 frames each (24 fps), packed 8 per atlas (4 x 2). film/d = 1920x1080 frames, film/m = 1080x675 (phone band, x 5-95% of the frame).
 // Section 420vh desktop / 360vh phone. Timeline: hold1, k1, hold2 (callouts draw in), k2, hold3 (CTA rises).
 // tone: page/chrome colour per hold (cream, praline, cocoa), interpolated through each clip.
 // side: where each hold's text sits (by photo, not by language): "s" = inline start, "e" = inline end, "r" = right in every language.
