@@ -44,7 +44,7 @@
   function renderBars() {
     const ok = bars.filter((b) => b.available !== false).sort((a, b) => a.sort - b.sort);
     $("cards").innerHTML = ok.map((b, i) => `<li class="card${i === 0 ? " feat" : ""}">
-      <figure class="card-img"><img src="${esc(imgOf(b))}-560.webp" srcset="${esc(imgOf(b))}-560.webp 560w, ${esc(imgOf(b))}.webp 1152w" sizes="(max-width: 700px) 92vw, 30vw" alt="" width="560" height="700" loading="lazy" decoding="async" /></figure>
+      <figure class="card-img"><img src="${esc(imgOf(b))}-620.webp" srcset="${esc(imgOf(b))}-620.webp 620w, ${esc(imgOf(b))}-1240.webp 1240w, ${esc(imgOf(b))}.webp 2480w" sizes="(max-width: 620px) 92vw, (max-width: 980px) 46vw, 30vw" alt="" width="620" height="828" loading="lazy" decoding="async" /></figure>
       <div class="card-body">
         <h3><button class="card-link" type="button" data-open="${esc(b.slug)}">${txt(b.name)}</button></h3>
         <p class="taste">${txt(b.taste)}</p>
@@ -63,7 +63,7 @@
   function openBar(slug, from) {
     const b = bySlug(slug); if (!b) return;
     dlgBar = b; opener = from;
-    $("dlgImg").src = imgOf(b) + "-560.webp";
+    $("dlgImg").src = imgOf(b) + "-1240.webp";
     $("dlgName").innerHTML = txt(b.name);
     $("dlgMeta").innerHTML = `<bdi>${esc(t("cocoa", { n: b.cocoa }))}</bdi>, <bdi>${esc(money.format(b.price))}</bdi>`;
     $("dlgTaste").innerHTML = txt(b.taste);
