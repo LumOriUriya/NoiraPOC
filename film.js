@@ -106,7 +106,7 @@
     F.callouts.forEach((c, i) => {
       const [ax, ay] = P(...c.a), [bx, by] = P(...c.b);
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.innerHTML = `<polyline points="${ax},${ay} ${bx},${by} ${bx - 14},${by}" pathLength="1" /><circle cx="${ax}" cy="${ay}" r="3.5" />`;
+      g.innerHTML = `<polyline class="halo" points="${ax},${ay} ${bx},${by} ${bx - 14},${by}" pathLength="1" /><polyline points="${ax},${ay} ${bx},${by} ${bx - 14},${by}" pathLength="1" /><circle cx="${ax}" cy="${ay}" r="3.5" />`;
       svg.appendChild(g); lines.push(g);
       const ch = chips[i];
       ch.style.left = ""; ch.style.right = "";
