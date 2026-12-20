@@ -47,7 +47,7 @@ window.PRODUCTS = [
 window.FILM = {
   frames: 121,
   vh: { d: 420, m: 360 },
-  hold: { d: [48, 70, 70], m: [40, 60, 64] },
+  hold: { d: [30, 44, 54], m: [28, 40, 50] },
   tone: ["#F3E3C3", "#D9B48A", "#3A2418"],
   callouts: [
     { key: "co1", a: [935, 350], b: [700, 150] },

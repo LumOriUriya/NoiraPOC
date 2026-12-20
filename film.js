@@ -10,7 +10,7 @@
   const N = F.frames;
   const portrait = matchMedia("(max-aspect-ratio: 1/1)");
   let kind = portrait.matches ? "m" : "d";
-  const PER = 8, COLS = 4, NA = Math.ceil(N / PER), FW = { d: 1920, m: 1080 }, FHK = { d: 1080, m: 675 }, WIN = 2;
+  const PER = 8, COLS = 4, NA = Math.ceil(N / PER), FW = { d: 1920, m: 1080 }, FHK = { d: 1080, m: 675 }, WIN = 3;
   const blobs = { d: { k1: [], k2: [] }, m: { k1: [], k2: [] } };
   const bmps = { d: { k1: [], k2: [] }, m: { k1: [], k2: [] } };
   const url = (k, c, a) => `film/${k}/${c}_a${String(a).padStart(2, "0")}.webp`;
@@ -80,6 +80,34 @@
       }
       p.dataset.ready = "0";
       (im.decode ? im.decode() : Promise.resolve()).then(() => (p.dataset.ready = "1"), () => (p.dataset.ready = "1"));
+    });
+  }
+
+  // ---------- living loops: each hold plays a seamless muted loop over its still (the still stays as poster / fallback) ----------
+  // h1 is a AI video loop of the hero still; h2/h3 are eased ping-pongs over the last ~2 s of the clip that arrives there,
+  // so they open on exactly the frame the scrub stopped on and the crossfade has no jump.
+  const loops = stills.map((p, i) => {
+    const v = document.createElement("video");
+    v.className = "loop"; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = i === 0 ? "auto" : "none";
+    v.addEventListener("playing", () => v.classList.add("live"));
+    v.addEventListener("pause", () => v.classList.remove("live"));
+    p.appendChild(v);
+    return v;
+  });
+  function loopSrc() {
+    loops.forEach((v, i) => {
+      const src = `film/loop/h${i + 1}-${kind}.mp4`;
+      if (v.dataset.src !== src) { v.dataset.src = src; v.classList.remove("live"); v.src = src; if (i > 0) v.preload = "auto"; }
+    });
+  }
+  let liveK = 0;
+  function playLoop(k) {
+    if (k === liveK) return;
+    liveK = k;
+    loops.forEach((v, i) => {
+      if (i + 1 === k) { try { v.currentTime = 0; } catch (e) {} const pr = v.play(); if (pr) pr.catch(() => {}); }
+      else if (!v.paused) v.pause();
     });
   }
 
@@ -196,6 +224,7 @@
     if (key !== shown) {
       shown = key;
       stills.forEach((el, i) => el.classList.toggle("on", st === i + 1));
+      playLoop(st);
       texts.forEach((el, i) => el.classList.toggle("on", txt === i + 1));
       stage.dataset.hold = txt;
       dotBtns.forEach((b, i) => (i + 1 === (txt || (pos.i < 2 ? (p < 0.5 ? 1 : 2) : p < 0.5 ? 2 : 3)) ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
@@ -225,26 +254,28 @@
     draw(c, f);
   }
 
-  let sy = -1, running = false;
-  function frame() {
+  // the playhead glides: time-based easing toward the scroll target, so a wheel notch becomes a short glide, never a jump
+  let sy = -1, running = false, lt = 0;
+  function frame(now) {
     if (!running) return;
-    const target = window.scrollY - top0;
+    const target = window.scrollY - top0, dt = Math.min(64, lt ? now - lt : 16); lt = now;
     if (sy < 0 || Math.abs(target - sy) > vh * 1.5) sy = target;
-    sy += (target - sy) * 0.22;
+    sy += (target - sy) * (1 - Math.exp(-dt / 110));
     if (Math.abs(target - sy) < 0.5) sy = target;
     render(locate(sy));
     root.classList.toggle("leaving", window.scrollY - top0 > total + vh * 0.05);
     requestAnimationFrame(frame);
   }
   function start() { if (running || html.dataset.motion === "off") return; running = true; sy = -1; requestAnimationFrame(frame); }
-  function stop() { running = false; }
+  function stop() { running = false; lt = 0; loops.forEach((v) => v.pause()); liveK = 0; shown = ""; }
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { rootMargin: "200px 0px" }).observe(root);
 
   let started = false;
   function init() {
     if (html.dataset.motion === "off") { html.style.setProperty("--ftone", TONES[0].join(" ")); return; }
     size();
-    const go = () => { if (started) return; started = true; loadStills(); phase1(); };
+    loopSrc();
+    const go = () => { if (started) return; started = true; loadStills(); loopSrc(); phase1(); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
     render(locate(window.scrollY - top0));
   }
@@ -254,7 +285,7 @@
     rt = setTimeout(() => {
       if (html.dataset.motion === "off") return;
       const k = portrait.matches ? "m" : "d";
-      if (k !== kind) { kind = k; lastKey = ""; if (started) { loadStills(); phase1(); } }
+      if (k !== kind) { kind = k; lastKey = ""; liveK = 0; loopSrc(); if (started) { loadStills(); phase1(); } }
       size(); shown = ""; render(locate(window.scrollY - top0));
     }, 120);
   });
@@ -265,6 +296,7 @@
     segs: () => segs.map((g) => ({ t: g.t, k: g.k, c: g.c, s: g.s + top0, len: g.len })), drawn: () => drawn,
     stillReady: (k) => stills[k - 1].dataset.ready === "1" && stills[k - 1].querySelector("img").complete,
     atlases: () => [blobs[kind].k1.filter(Boolean).length, blobs[kind].k2.filter(Boolean).length], kind: () => kind,
+    loops: () => loops.map((v) => ({ t: +v.currentTime.toFixed(2), paused: v.paused, live: v.classList.contains("live") })),
   };
   init();
 })();
