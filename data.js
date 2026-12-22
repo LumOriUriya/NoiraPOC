@@ -39,15 +39,10 @@ window.PRODUCTS = [
     ingredients: L("Cane sugar, roasted hazelnuts, cocoa butter, whole milk powder, cocoa beans, soy lecithin.", "סוכר קנים, אגוזי לוז קלויים, חמאת קקאו, אבקת חלב מלא, פולי קקאו, לציטין סויה.", "Тростниковый сахар, обжаренный фундук, какао-масло, сухое цельное молоко, какао-бобы, соевый лецитин.", "سكر القصب، بندق محمّص، زبدة الكاكاو، حليب كامل مجفف، حبوب الكاكاو، ليسيثين الصويا.") },
 ];
 
-// Scroll film. Clips: 121 frames each (24 fps), packed 8 per atlas (4 x 2). film/d = 1920x1080 frames, film/m = 1080x675 (phone band, x 5-95% of the frame).
-// Section 420vh desktop / 360vh phone. Timeline: hold1, k1, hold2 (callouts draw in), k2, hold3 (CTA rises).
-// tone: page/chrome colour per hold (cream, praline, cocoa), interpolated through each clip.
-// side: where each hold's text sits (by photo, not by language): "s" = inline start, "e" = inline end, "r" = right in every language.
-// callouts: hold 2 leader lines in c2 photo pixels (1920 x 1080): [anchor on the layer, label point].
+// The film: three chapters, each a plain looping video in v/ (hero = the whole chocolate film, then the snap and the box).
+// tone: each chapter's page colour (cream, praline, cocoa); the header follows the chapter under it.
+// callouts: chapter 2 leader lines in c2 picture pixels (1920 x 1080): [anchor on the layer, label point].
 window.FILM = {
-  frames: 121,
-  vh: { d: 420, m: 360 },
-  hold: { d: [30, 44, 54], m: [28, 40, 50] },
   tone: ["#F3E3C3", "#D9B48A", "#3A2418"],
   callouts: [
     { key: "co1", a: [935, 350], b: [700, 150] },
