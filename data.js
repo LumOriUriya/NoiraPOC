@@ -1,4 +1,4 @@
-// NOIRA: a fictional bean-to-bar chocolate maker (Lumou sector demo). No address, no phone number, no real people.
+// NOIRA: a fictional bean-to-bar chocolate maker (Lumgate sector demo). No address, no phone number, no real people.
 // "LumOU DB" (Supabase). The anon key is public by design; RLS lets anon read available bars and insert orders only.
 window.DB = {
   url: "https://hjlxuihsfsmnypzvrpwr.supabase.co",
