@@ -1,7 +1,7 @@
 // NOIRA admin: Google sign-in (LumGateUriya or LumOriUriya only); edit the bars (noira.products); read and mark orders (noira.orders).
 (function () {
   const ADMIN_EMAIL = "lumgateuriya@gmail.com";
-  const ADMINS = [ADMIN_EMAIL, "lumoriuriya@gmail.com"];
+  const ADMINS = [ADMIN_EMAIL];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   if (!window.supabase) { $("loginView").hidden = false; $("loginMsg").textContent = "לא ניתן לטעון את רכיב ההתחברות. נסו לרענן."; return; }
